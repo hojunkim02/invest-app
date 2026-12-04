@@ -88,7 +88,11 @@ def fetch_nasdaq(symbol):
 def fetch_naver(symbol):
     """네이버 금융 차트 API (키 불필요, 한국 지수/종목용). 최근 ~2년 일별 종가."""
     url = f"https://fchart.stock.naver.com/sise.nhn?symbol={urllib.parse.quote(symbol)}&timeframe=day&count=520&requestType=chart"
-    payload = json.loads(http_get(url))
+    body = http_get(url)
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"응답이 JSON 아님: {body[:200]!r}")
     items = ((payload.get("chart") or [{}])[0].get("item")) or []
     rows = []
     for item in items:
@@ -103,6 +107,42 @@ def fetch_naver(symbol):
     if len(rows) < 10:
         raise RuntimeError(f"Naver {len(rows)}행")
     print(f"OK {symbol} (Naver): {len(rows)}행")
+    return rows
+
+
+def fetch_krx(prod_id):
+    """한국거래소(KRX) 공개 데이터 API (키 불필요, 지수 일별 종가)."""
+    url = "https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd"
+    d2 = date.today()
+    d1 = d2 - timedelta(days=LOOKBACK_DAYS)
+    form = urllib.parse.urlencode({
+        "bld": "dbms/MDC/STAT/standard/MDCSTAT13501",
+        "locale": "ko_KR",
+        "prodId": prod_id,
+        "strtDd": f"{d1:%Y%m%d}",
+        "endDd": f"{d2:%Y%m%d}",
+    }).encode()
+    req = urllib.request.Request(url, data=form, headers={
+        "User-Agent": UA,
+        "Referer": "https://data.krx.co.kr/contents/MDC/MDI/mdiLoader",
+        "Content-Type": "application/x-www-form-urlencoded",
+    })
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        body = resp.read().decode("utf-8")
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"응답이 JSON 아님: {body[:200]!r}")
+    rows = []
+    for row in payload.get("OutBlock_1") or []:
+        try:
+            day = datetime.strptime(str(row["TRD_DD"]), "%Y/%m/%d").date().isoformat()
+            rows.append((day, float(str(row["CLSPRC"]).replace(",", ""))))
+        except (KeyError, ValueError):
+            continue
+    if len(rows) < 10:
+        raise RuntimeError(f"KRX {len(rows)}행")
+    print(f"OK {prod_id} (KRX): {len(rows)}행")
     return rows
 
 
@@ -136,7 +176,7 @@ def fetch_daily_closes(symbols_by_source):
     for source, symbol in symbols_by_source.items():
         if not symbol:
             continue
-        fetcher = {"yahoo": fetch_yahoo, "nasdaq": fetch_nasdaq, "naver": fetch_naver, "stooq": fetch_stooq}[source]
+        fetcher = {"yahoo": fetch_yahoo, "nasdaq": fetch_nasdaq, "naver": fetch_naver, "krx": fetch_krx, "stooq": fetch_stooq}[source]
         try:
             return fetcher(symbol)
         except Exception as exc:  # noqa: BLE001
@@ -186,10 +226,12 @@ def main():
 
     weekly_series = {}
     stale = []
+    flat_bootstrap = []
     for key, spec, _kind in targets:
         symbols = {
             "nasdaq": spec.get("nasdaq"),
             "naver": spec.get("naver"),
+            "krx": spec.get("krx"),
             "yahoo": spec.get("yahoo"),
             "stooq": spec.get("stooq"),
         }
@@ -201,11 +243,16 @@ def main():
                 weekly_series[key] = dict(prev_series[key])
                 stale.append(key)
             else:
-                raise RuntimeError(f"{key} 시세 수집 실패: {exc}") from exc
+                print(f"경고: {key} 시세 수집 실패 → 평탄 시세로 부트스트랩 ({exc})")
+                flat_bootstrap.append(key)
 
-    fresh_dates = sorted(set().union(*(
-        set(weekly_series[key]) for key in weekly_series if key not in stale
-    )))
+    fresh_keys = [key for key, _, _ in targets if key in weekly_series]
+    if not fresh_keys:
+        raise SystemExit("모든 종목 시세 수집에 실패했습니다.")
+    fresh_dates = sorted(set().union(*(set(weekly_series[key]) for key in fresh_keys)))
+    for key in flat_bootstrap:
+        weekly_series[key] = {day: 1.0 for day in fresh_dates}
+        stale.append(key)
     for key in stale:
         series = weekly_series[key]
         last_close = series[max(series)]

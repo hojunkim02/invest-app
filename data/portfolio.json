@@ -9,13 +9,69 @@
     "nasdaq": "SPY"
   },
   "assets": [
-    { "id": "spy", "label": "미국 주식 (SPY)", "yahoo": "SPY", "stooq": "spy.us", "nasdaq": "SPY", "weight": 25 },
-    { "id": "vea", "label": "선진국 주식 (VEA)", "yahoo": "VEA", "stooq": "vea.us", "nasdaq": "VEA", "weight": 13 },
-    { "id": "vwo", "label": "신흥국 주식 (VWO)", "yahoo": "VWO", "stooq": "vwo.us", "nasdaq": "VWO", "weight": 5 },
-    { "id": "kospi", "label": "한국 주식 (KOSPI)", "yahoo": "^KS11", "stooq": "^kospi", "naver": "KOSPI", "krx": "001", "weight": 7 },
-    { "id": "agg", "label": "미국 종합 채권 (AGG)", "yahoo": "AGG", "stooq": "agg.us", "nasdaq": "AGG", "weight": 20 },
-    { "id": "ief", "label": "미국 중기 채권 (IEF)", "yahoo": "IEF", "stooq": "ief.us", "nasdaq": "IEF", "weight": 12 },
-    { "id": "gld", "label": "금 (GLD)", "yahoo": "GLD", "stooq": "gld.us", "nasdaq": "GLD", "weight": 8 }
+    {
+      "id": "spy",
+      "label": "미국 주식 (SPY)",
+      "product": "SPDR S&P 500 ETF Trust (티커: SPY)",
+      "assetClass": "주식",
+      "market": "미국 대형주",
+      "note": "S&P 500 지수 추종 ETF",
+      "yahoo": "SPY", "stooq": "spy.us", "nasdaq": "SPY", "weight": 25
+    },
+    {
+      "id": "vea",
+      "label": "선진국 주식 (VEA)",
+      "product": "Vanguard FTSE Developed Markets ETF (티커: VEA)",
+      "assetClass": "주식",
+      "market": "미국 제외 선진국",
+      "note": "선진국 시장 전체 추종 ETF",
+      "yahoo": "VEA", "stooq": "vea.us", "nasdaq": "VEA", "weight": 13
+    },
+    {
+      "id": "vwo",
+      "label": "신흥국 주식 (VWO)",
+      "product": "Vanguard FTSE Emerging Markets ETF (티커: VWO)",
+      "assetClass": "주식",
+      "market": "신흥국",
+      "note": "신흥국 시장 전체 추종 ETF",
+      "yahoo": "VWO", "stooq": "vwo.us", "nasdaq": "VWO", "weight": 5
+    },
+    {
+      "id": "kospi",
+      "label": "한국 주식 (KOSPI)",
+      "product": "KOSPI 지수 (한국 종합주가지수)",
+      "assetClass": "주식",
+      "market": "한국",
+      "note": "지수 직접 추종 (실물 상품 아님 · 국내 지수형 ETF로 대체 가능)",
+      "yahoo": "^KS11", "stooq": "^kospi", "naver": "KOSPI", "krx": "001", "weight": 7
+    },
+    {
+      "id": "agg",
+      "label": "미국 종합 채권 (AGG)",
+      "product": "iShares Core U.S. Aggregate Bond ETF (티커: AGG)",
+      "assetClass": "채권",
+      "market": "미국 전 종류 채권",
+      "note": "미국 투자등급 채권 전체 추종 ETF",
+      "yahoo": "AGG", "stooq": "agg.us", "nasdaq": "AGG", "weight": 20
+    },
+    {
+      "id": "ief",
+      "label": "미국 중기 채권 (IEF)",
+      "product": "iShares 7-10 Year Treasury Bond ETF (티커: IEF)",
+      "assetClass": "채권",
+      "market": "미국 국채 7~10년물",
+      "note": "미국 중기 국채 추종 ETF",
+      "yahoo": "IEF", "stooq": "ief.us", "nasdaq": "IEF", "weight": 12
+    },
+    {
+      "id": "gld",
+      "label": "금 (GLD)",
+      "product": "SPDR Gold Shares (티커: GLD)",
+      "assetClass": "대안투자",
+      "market": "금 (실물 담보)",
+      "note": "금 시세 추종 실물 담보 ETF",
+      "yahoo": "GLD", "stooq": "gld.us", "nasdaq": "GLD", "weight": 8
+    }
   ],
   "cashWeight": 10
 }

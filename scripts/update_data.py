@@ -307,6 +307,10 @@ def main():
         latest_assets.append({
             "id": asset["id"],
             "label": asset["label"],
+            "product": asset.get("product", ""),
+            "assetClass": asset.get("assetClass", ""),
+            "market": asset.get("market", ""),
+            "note": asset.get("note", ""),
             "weight": asset["weight"],
             "price": last_price,
             "startPrice": start_price,

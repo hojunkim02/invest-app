@@ -65,11 +65,25 @@ const renderAssetsTable = (perf) => {
     const wrap = document.createElement("span");
     wrap.className = "asset-name";
     wrap.append(cell(asset.label, { tag: "span" }));
+    const product = document.createElement("span");
+    product.className = "sym";
+    product.textContent = `${asset.product ?? ""} · ${asset.note ?? ""}`;
+    wrap.append(product);
     name.append(wrap);
+
+    const category = document.createElement("td");
+    const catWrap = document.createElement("span");
+    catWrap.className = "asset-name";
+    const badge = document.createElement("span");
+    badge.textContent = asset.assetClass ?? "";
+    badge.className = `badge ${(asset.assetClass ?? "").trim()}`;
+    catWrap.append(badge, cell(asset.market ?? "", { tag: "span" }));
+    category.append(catWrap);
 
     const row = document.createElement("tr");
     row.append(
       name,
+      category,
       cell(`${asset.weight}%`, { className: "num" }),
       cell(asset.price?.toLocaleString("ko-KR"), { className: "num" }),
       cell(fmtPct(asset.weeklyReturn), { className: `num ${cls(asset.weeklyReturn)}` }),
@@ -83,7 +97,8 @@ const renderAssetsTable = (perf) => {
   const cashInvested = perf.seedMoney * perf.cashWeight / 100;
   const cashRow = document.createElement("tr");
   cashRow.append(
-    cell("현금성"),
+    cell("현금성 (예금·MMF)"),
+    cell("현금 · 초단기"),
     cell(`${perf.cashWeight}%`, { className: "num" }),
     cell("–", { className: "num" }),
     cell("0.00%", { className: "num" }),
@@ -97,6 +112,7 @@ const renderAssetsTable = (perf) => {
   const total = document.createElement("tr");
   total.append(
     cell("합계"),
+    cell(""),
     cell("100%", { className: "num" }),
     cell("", { className: "num" }),
     cell(fmtPct(latest?.return), { className: `num ${cls(latest?.return)}` }),

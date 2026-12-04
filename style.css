@@ -151,6 +151,32 @@ tfoot td {
   color: var(--muted);
 }
 
+.badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: #e8eefc;
+  color: #2456c4;
+}
+
+.badge.채권 {
+  background: #e6f5ee;
+  color: #157a4e;
+}
+
+.badge.대안투자 {
+  background: #fdf3e0;
+  color: #a06a12;
+}
+
+.badge.현금 {
+  background: #eceef1;
+  color: #565d68;
+}
+
 footer {
   color: var(--muted);
   font-size: 0.68rem;

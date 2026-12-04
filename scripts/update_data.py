@@ -227,16 +227,10 @@ def main():
     seed_money = float(portfolio.get("seedMoney", 10_000_000))
     assets = portfolio["assets"]
     cash_weight = float(portfolio.get("cashWeight", 0))
-    benchmark = portfolio.get("benchmark", {})
     previous = load_previous()
     prev_series = previous.get("series") or {}
 
-    targets = [
-        (asset["id"], asset, "asset")
-        for asset in assets
-    ]
-    if benchmark:
-        targets.append(("__benchmark__", benchmark, "benchmark"))
+    targets = [(asset["id"], asset, "asset") for asset in assets]
 
     weekly_series = {}
     stale = []
@@ -284,25 +278,20 @@ def main():
         )
         for asset in assets
     }
-    bench_returns = weekly_returns([(day, weekly_series["__benchmark__"][day]) for day in dates])
 
     history = []
     cumulative = 1.0
-    bench_cum = 1.0
     for idx, day in enumerate(dates):
         weekly_ret = sum(
             asset_returns[asset["id"]][idx][1] * float(asset["weight"]) / 100.0
             for asset in assets
         )
         cumulative *= 1.0 + weekly_ret
-        bench_cum *= 1.0 + bench_returns[idx][1]
         history.append({
             "date": day,
             "return": round(weekly_ret, 6),
             "cumulative": round(cumulative - 1.0, 6),
-            "benchmark": round(bench_cum - 1.0, 6),
             "value": round(seed_money * cumulative),
-            "benchmarkValue": round(seed_money * bench_cum),
         })
 
     latest = history[-1]

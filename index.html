@@ -22,20 +22,20 @@
       </div>
       <div class="stats">
         <div class="stat">
-          <span class="label">시드머니</span>
-          <span class="value" id="seed-money">–</span>
+          <label class="label" for="seed-input">시드머니 (만원)</label>
+          <input type="number" id="seed-input" min="1" step="1" inputmode="numeric" />
         </div>
         <div class="stat">
           <span class="label">주간 수익률</span>
           <span class="value" id="weekly-return">–</span>
         </div>
         <div class="stat">
-          <span class="label">누적 수익률 (2년)</span>
-          <span class="value" id="cumulative-return">–</span>
+          <span class="label">최근 1개월</span>
+          <span class="value" id="monthly-return">–</span>
         </div>
         <div class="stat">
-          <span class="label">vs S&P 500</span>
-          <span class="value" id="vs-benchmark">–</span>
+          <span class="label">누적 수익률 (2년)</span>
+          <span class="value" id="cumulative-return">–</span>
         </div>
       </div>
     </section>
@@ -66,10 +66,15 @@
       <h2>자산 가치 추이</h2>
       <canvas id="value-chart" height="220"></canvas>
     </section>
+
+    <section class="card">
+      <h2>월간 수익률 (최근 12개월)</h2>
+      <canvas id="monthly-chart" height="200"></canvas>
+    </section>
   </main>
 
   <footer>
-    <p>시세 출처: Yahoo Finance / Stooq · 매주 월요일 자동 갱신 (GitHub Actions)</p>
+    <p>시세 출처: Nasdaq / 네이버 금융 · 매주 월요일 자동 갱신 (GitHub Actions)</p>
   </footer>
 
   <script type="module" src="js/app.js"></script>

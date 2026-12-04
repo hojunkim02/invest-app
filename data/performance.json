@@ -868,7 +868,11 @@
       "weeklyReturn": 0.014717,
       "invested": 2500000,
       "value": 3015338,
-      "profit": 515338
+      "profit": 515338,
+      "product": "SPDR S&P 500 ETF Trust (티커: SPY)",
+      "assetClass": "주식",
+      "market": "미국 대형주",
+      "note": "S&P 500 지수 추종 ETF"
     },
     {
       "id": "vea",
@@ -879,7 +883,11 @@
       "weeklyReturn": 0.02211,
       "invested": 1300000,
       "value": 1723136,
-      "profit": 423136
+      "profit": 423136,
+      "product": "Vanguard FTSE Developed Markets ETF (티커: VEA)",
+      "assetClass": "주식",
+      "market": "미국 제외 선진국",
+      "note": "선진국 시장 전체 추종 ETF"
     },
     {
       "id": "vwo",
@@ -890,7 +898,11 @@
       "weeklyReturn": 0.027824,
       "invested": 500000,
       "value": 597482,
-      "profit": 97482
+      "profit": 97482,
+      "product": "Vanguard FTSE Emerging Markets ETF (티커: VWO)",
+      "assetClass": "주식",
+      "market": "신흥국",
+      "note": "신흥국 시장 전체 추종 ETF"
     },
     {
       "id": "kospi",
@@ -901,7 +913,11 @@
       "weeklyReturn": 0.0,
       "invested": 700000,
       "value": 700000,
-      "profit": 0
+      "profit": 0,
+      "product": "KOSPI 지수 (한국 종합주가지수)",
+      "assetClass": "주식",
+      "market": "한국",
+      "note": "지수 직접 추종 (실물 상품 아님 · 국내 지수형 ETF로 대체 가능)"
     },
     {
       "id": "agg",
@@ -912,7 +928,11 @@
       "weeklyReturn": -0.000416,
       "invested": 2000000,
       "value": 1942846,
-      "profit": -57154
+      "profit": -57154,
+      "product": "iShares Core U.S. Aggregate Bond ETF (티커: AGG)",
+      "assetClass": "채권",
+      "market": "미국 전 종류 채권",
+      "note": "미국 투자등급 채권 전체 추종 ETF"
     },
     {
       "id": "ief",
@@ -923,7 +943,11 @@
       "weeklyReturn": -0.000109,
       "invested": 1200000,
       "value": 1157675,
-      "profit": -42325
+      "profit": -42325,
+      "product": "iShares 7-10 Year Treasury Bond ETF (티커: IEF)",
+      "assetClass": "채권",
+      "market": "미국 국채 7~10년물",
+      "note": "미국 중기 국채 추종 ETF"
     },
     {
       "id": "gld",
@@ -934,7 +958,11 @@
       "weeklyReturn": -0.002612,
       "invested": 800000,
       "value": 1086034,
-      "profit": 286034
+      "profit": 286034,
+      "product": "SPDR Gold Shares (티커: GLD)",
+      "assetClass": "대안투자",
+      "market": "금 (실물 담보)",
+      "note": "금 시세 추종 실물 담보 ETF"
     }
   ],
   "series": {

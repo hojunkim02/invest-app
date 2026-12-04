@@ -34,47 +34,44 @@
           <span class="value" id="monthly-return">–</span>
         </div>
         <div class="stat">
-          <span class="label">누적 수익률 (2년)</span>
+          <span class="label">누적 수익률</span>
           <span class="value" id="cumulative-return">–</span>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>종목별 상세</h2>
-      <div class="table-wrap">
-        <table id="assets-table">
-          <thead>
-            <tr>
-              <th>종목 (상품명)</th>
-              <th>분류</th>
-              <th class="num">비중</th>
-              <th class="num">현재가</th>
-              <th class="num">주간 수익률</th>
-              <th class="num">투자금액</th>
-              <th class="num">평가금액</th>
-              <th class="num">손익</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-          <tfoot></tfoot>
-        </table>
-      </div>
-    </section>
+    <div class="grid">
+      <section class="card">
+        <h2>종목별 상세</h2>
+        <div class="table-wrap">
+          <table id="assets-table">
+            <thead>
+              <tr>
+                <th>종목 (상품명)</th>
+                <th>분류</th>
+                <th class="num">비중</th>
+                <th class="num">현재가</th>
+                <th class="num">주간</th>
+                <th class="num">평가금액</th>
+                <th class="num">손익</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>자산 가치 추이</h2>
-      <canvas id="value-chart" height="220"></canvas>
-    </section>
-
-    <section class="card">
-      <h2>월간 수익률 (최근 12개월)</h2>
-      <canvas id="monthly-chart" height="200"></canvas>
-    </section>
+      <section class="card">
+        <h2>자산 가치 추이</h2>
+        <div class="range-buttons" id="range-buttons"></div>
+        <canvas id="value-chart"></canvas>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <p>시세 출처: Nasdaq / 네이버 금융 · 매주 월요일 자동 갱신 (GitHub Actions)</p>
+    <p>시세 출처: Nasdaq / 네이버 금융</p>
   </footer>
 
   <script type="module" src="js/app.js"></script>

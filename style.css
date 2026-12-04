@@ -19,9 +19,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: "Pretendard", -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
-  max-width: 760px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 24px 20px 48px;
 }
 
 header {
@@ -45,6 +45,51 @@ header p {
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 16px;
+  align-items: start;
+}
+
+.grid .card {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.range-buttons {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.range-btn {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.range-btn:hover {
+  color: var(--text);
+}
+
+.range-btn.active {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .card h2 {

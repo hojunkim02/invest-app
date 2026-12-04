@@ -15,7 +15,15 @@ const fetchJson = async (path) => {
   return response.json();
 };
 
-const state = { perf: null, seed: null, charts: { value: null, monthly: null } };
+const RANGES = [
+  { id: "1m", label: "1M", weeks: 5 },
+  { id: "3m", label: "3M", weeks: 13 },
+  { id: "6m", label: "6M", weeks: 26 },
+  { id: "1y", label: "1Y", weeks: 52 },
+  { id: "2y", label: "2Y", weeks: Infinity },
+];
+
+const state = { perf: null, seed: null, range: "2y", chart: null };
 
 const getSeed = (perf) => {
   const saved = Number.parseFloat(localStorage.getItem("seedMoney"));
@@ -35,32 +43,11 @@ const trailingMonthReturn = (history) => {
   return (1 + now.cumulative) / (1 + then.cumulative) - 1;
 };
 
-const monthlyReturns = (history) => {
-  const lastByMonth = new Map();
-  for (const entry of history) {
-    lastByMonth.set(entry.date.slice(0, 7), entry);
-  }
-  const months = [...lastByMonth.keys()].sort();
-  const rows = [];
-  let prevCumulative = 0;
-  for (const month of months) {
-    const { cumulative } = lastByMonth.get(month);
-    rows.push({
-      month,
-      return: (1 + cumulative) / (1 + prevCumulative) - 1,
-    });
-    prevCumulative = cumulative;
-  }
-  return rows.slice(-12);
-};
-
 const renderSummary = (perf, seed) => {
   const latest = perf.latest;
-  const stale = perf.staleSymbols ?? [];
-  const staleNote = stale.length > 0 ? ` · 일부 종목(${stale.join(", ")}) 시세 지연` : "";
   document.querySelector("#updated-at").textContent = latest
-    ? `기준일 ${perf.asOf} · 갱신 ${perf.updatedAt} · 매주 월요일 자동 업데이트${staleNote}`
-    : "아직 시세 데이터가 없습니다. 첫 GitHub Actions 실행을 기다리는 중…";
+    ? `기준일 ${perf.asOf} · 갱신 ${perf.updatedAt}`
+    : "아직 시세 데이터가 없습니다.";
 
   const current = document.querySelector("#current-value");
   const profitLine = document.querySelector("#profit-line");
@@ -99,17 +86,16 @@ const renderAssetsTable = (perf, seed) => {
   tfoot.innerHTML = "";
   const assets = perf.assets ?? [];
   if (assets.length === 0) {
-    tbody.append(cell("데이터가 아직 없습니다. 첫 자동 업데이트 후 표시됩니다.", { tag: "td" }));
+    tbody.append(cell("데이터가 아직 없습니다.", { tag: "td" }));
     return;
   }
 
+  const scale = seed / perf.seedMoney;
   let totalValue = 0;
   let totalProfit = 0;
   for (const asset of assets) {
-    const scale = seed / perf.seedMoney;
-    const invested = asset.invested * scale;
     const value = asset.value * scale;
-    const profit = value - invested;
+    const profit = value - asset.invested * scale;
     totalValue += value;
     totalProfit += profit;
 
@@ -139,7 +125,6 @@ const renderAssetsTable = (perf, seed) => {
       cell(`${asset.weight}%`, { className: "num" }),
       cell(asset.price?.toLocaleString("ko-KR"), { className: "num" }),
       cell(fmtPct(asset.weeklyReturn), { className: `num ${cls(asset.weeklyReturn)}` }),
-      cell(fmtWon(invested), { className: "num" }),
       cell(fmtWon(value), { className: "num" }),
       cell(fmtSignedWon(profit), { className: `num ${cls(profit)}` }),
     );
@@ -156,7 +141,6 @@ const renderAssetsTable = (perf, seed) => {
     cell("–", { className: "num" }),
     cell("0.00%", { className: "num" }),
     cell(fmtWon(cashInvested), { className: "num" }),
-    cell(fmtWon(cashInvested), { className: "num" }),
     cell("±0원", { className: "num" }),
   );
   tbody.append(cashRow);
@@ -169,7 +153,6 @@ const renderAssetsTable = (perf, seed) => {
     cell("100%", { className: "num" }),
     cell("", { className: "num" }),
     cell(fmtPct(latest?.return), { className: `num ${cls(latest?.return)}` }),
-    cell(fmtWon(seed), { className: "num" }),
     cell(fmtWon(totalValue), { className: "num" }),
     cell(fmtSignedWon(totalProfit), { className: `num ${cls(totalProfit)}` }),
   );
@@ -182,80 +165,71 @@ const yTickWon = (value) => {
   return `${Math.round(value / 10_000).toLocaleString("ko-KR")}만원`;
 };
 
-const renderValueChart = (perf, seed) => {
+const renderValueChart = (perf, seed, rangeId) => {
   const canvas = document.querySelector("#value-chart");
   const history = perf.history ?? [];
   if (history.length === 0) {
-    const empty = document.createElement("p");
-    empty.style.cssText = "font-size:0.8rem;color:var(--muted)";
-    empty.textContent = "표시할 데이터가 없습니다. 첫 자동 업데이트 후 표시됩니다.";
-    canvas.replaceWith(empty);
-    return;
-  }
-  const labels = history.map(({ date }) => date.slice(0, 7));
-  const scale = seed / perf.seedMoney;
-  state.charts.value?.destroy();
-  state.charts.value = new Chart(canvas, {
-    type: "line",
-    data: {
-      labels,
-      datasets: [
-        { label: "내 포트폴리오", data: history.map(({ value }) => value * scale), borderColor: "#2563eb", borderWidth: 2, pointRadius: 0, tension: 0.1 },
-      ],
-    },
-    options: {
-      responsive: true,
-      interaction: { intersect: false, mode: "index" },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { color: "#6b7280", maxTicksLimit: 8 }, grid: { color: "#f0f1f3" } },
-        y: { ticks: { color: "#6b7280", callback: yTickWon }, grid: { color: "#f0f1f3" } },
-      },
-    },
-  });
-};
-
-const renderMonthlyChart = (perf) => {
-  const canvas = document.querySelector("#monthly-chart");
-  const months = monthlyReturns(perf.history ?? []);
-  if (months.length === 0) {
     const empty = document.createElement("p");
     empty.style.cssText = "font-size:0.8rem;color:var(--muted)";
     empty.textContent = "표시할 데이터가 없습니다.";
     canvas.replaceWith(empty);
     return;
   }
-  state.charts.monthly?.destroy();
-  state.charts.monthly = new Chart(canvas, {
-    type: "bar",
+  const range = RANGES.find(({ id }) => id === rangeId) ?? RANGES.at(-1);
+  const shown = history.slice(-range.weeks);
+  const scale = seed / perf.seedMoney;
+  state.chart?.destroy();
+  state.chart = new Chart(canvas, {
+    type: "line",
     data: {
-      labels: months.map(({ month }) => month),
+      labels: shown.map(({ date }) => date),
       datasets: [
-        {
-          data: months.map(({ return: value }) => +(value * 100).toFixed(2)),
-          backgroundColor: months.map(({ return: value }) => (value >= 0 ? "#d64545" : "#1e9e63")),
-          borderRadius: 3,
-        },
+        { data: shown.map(({ value }) => value * scale), borderColor: "#2563eb", borderWidth: 2, pointRadius: 0, tension: 0.1 },
       ],
     },
     options: {
       responsive: true,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `${ctx.raw >= 0 ? "+" : ""}${ctx.raw}%` } } },
+      interaction: { intersect: false, mode: "index" },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => shown[items[0].dataIndex]?.date ?? "",
+            label: (ctx) => fmtWon(ctx.raw),
+          },
+        },
+      },
       scales: {
-        x: { grid: { display: false }, ticks: { color: "#6b7280" } },
-        y: { grid: { color: "#f0f1f3" }, ticks: { color: "#6b7280", callback: (v) => `${v}%` } },
+        x: { ticks: { color: "#6b7280", maxTicksLimit: 8 }, grid: { display: false } },
+        y: { ticks: { color: "#6b7280", callback: yTickWon }, grid: { color: "#f0f1f3" } },
       },
     },
   });
 };
 
+const renderRangeButtons = (rangeId) => {
+  const wrap = document.querySelector("#range-buttons");
+  wrap.innerHTML = "";
+  for (const { id, label } of RANGES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `range-btn ${id === rangeId ? "active" : ""}`;
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      state.range = id;
+      renderRangeButtons(id);
+      renderValueChart(state.perf, state.seed, id);
+    });
+    wrap.append(button);
+  }
+};
+
 const renderAll = () => {
-  const { perf, seed } = state;
+  const { perf, seed, range } = state;
   if (!perf) return;
   renderSummary(perf, seed);
   renderAssetsTable(perf, seed);
-  renderValueChart(perf, seed);
-  renderMonthlyChart(perf);
+  renderValueChart(perf, seed, range);
 };
 
 const main = async () => {
@@ -271,6 +245,7 @@ const main = async () => {
       setSeed(manwon * 10_000);
       renderAll();
     });
+    renderRangeButtons(state.range);
     renderAll();
   } catch (error) {
     document.querySelector("#updated-at").textContent = `데이터를 불러오지 못했습니다: ${error.message}`;

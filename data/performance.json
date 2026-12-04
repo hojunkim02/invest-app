@@ -906,7 +906,7 @@
     },
     {
       "id": "kospi",
-      "label": "한국 주식 (KOSPI)",
+      "label": "한국 주식 (KODEX 200)",
       "weight": 7,
       "price": 1.0,
       "startPrice": 1.0,
@@ -914,10 +914,10 @@
       "invested": 700000,
       "value": 700000,
       "profit": 0,
-      "product": "KOSPI 지수 (한국 종합주가지수)",
+      "product": "KODEX 200 ETF (종목코드: 069500)",
       "assetClass": "주식",
       "market": "한국",
-      "note": "지수 직접 추종 (실물 상품 아님 · 국내 지수형 ETF로 대체 가능)"
+      "note": "KOSPI 200 지수 추종 국내 ETF · 네이버 금융 API로 직접 수집"
     },
     {
       "id": "agg",

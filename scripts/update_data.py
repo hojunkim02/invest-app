@@ -85,28 +85,42 @@ def fetch_nasdaq(symbol):
     return rows
 
 
-def fetch_naver(symbol):
-    """네이버 금융 차트 API (키 불필요, 한국 지수/종목용). 최근 ~2년 일별 종가."""
-    url = f"https://fchart.stock.naver.com/sise.nhn?symbol={urllib.parse.quote(symbol)}&timeframe=day&count=520&requestType=chart"
-    body = http_get(url)
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError:
-        raise RuntimeError(f"응답이 JSON 아님: {body[:200]!r}")
-    items = ((payload.get("chart") or [{}])[0].get("item")) or []
+def fetch_naver(code):
+    """네이버 금융 모바일 공개 API (m.stock.naver.com, 키·쿠키 불필요).
+    국내 종목/ETF의 일별 종가를 페이지 순회로 최근 ~2년치 수집한다."""
     rows = []
-    for item in items:
-        day_raw = str(item.get("date") or item.get("Date") or "")
-        close_raw = str(item.get("close") or item.get("Close") or "")
+    seen = set()
+    page = 1
+    while page <= 12 and len(rows) < 550:
+        url = f"https://m.stock.naver.com/api/stock/{urllib.parse.quote(code)}/price?pageSize=100&page={page}"
+        body = http_get(url)
         try:
-            day = f"{day_raw[:4]}-{day_raw[4:6]}-{day_raw[6:8]}"
-            datetime.strptime(day, "%Y-%m-%d")
-            rows.append((day, float(close_raw.replace(",", ""))))
-        except ValueError:
-            continue
+            payload = json.loads(body)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"응답이 JSON 아님: {body[:200]!r}")
+        items = payload if isinstance(payload, list) else (payload.get("result") or [])
+        if not items:
+            break
+        added = 0
+        for item in items:
+            day = str(item.get("localTradedAt", ""))[:10]
+            close_raw = str(item.get("closePrice", "")).replace(",", "")
+            try:
+                datetime.strptime(day, "%Y-%m-%d")
+                close = float(close_raw)
+            except ValueError:
+                continue
+            if day not in seen:
+                seen.add(day)
+                rows.append((day, close))
+                added += 1
+        if added == 0:
+            break
+        page += 1
+    rows.sort()
     if len(rows) < 10:
         raise RuntimeError(f"Naver {len(rows)}행")
-    print(f"OK {symbol} (Naver): {len(rows)}행")
+    print(f"OK {code} (Naver mobile): {len(rows)}행")
     return rows
 
 

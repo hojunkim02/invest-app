@@ -188,8 +188,9 @@ def main():
     stale = []
     for key, spec, _kind in targets:
         symbols = {
-            "yahoo": spec.get("yahoo"),
             "nasdaq": spec.get("nasdaq"),
+            "naver": spec.get("naver"),
+            "yahoo": spec.get("yahoo"),
             "stooq": spec.get("stooq"),
         }
         try:

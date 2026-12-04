@@ -1,18 +1,20 @@
 {
   "name": "연금 평균 추종 포트폴리오",
-  "description": "국민연금들의 평균 자산배분을 추종하도록 임의로 구성한 포트폴리오. 현금성 10%는 수익률 0%로 계산.",
+  "description": "국민연금들의 평균 자산배분을 추종하도록 임의로 구성한 포트폴리오.",
+  "seedMoney": 10000000,
   "benchmark": {
     "label": "S&P 500 (SPY)",
-    "symbol": "spy.us"
+    "yahoo": "SPY",
+    "stooq": "spy.us"
   },
   "assets": [
-    { "id": "spy", "label": "미국 주식 (SPY)", "symbol": "spy.us", "weight": 25 },
-    { "id": "vea", "label": "선진국 주식 (VEA)", "symbol": "vea.us", "weight": 13 },
-    { "id": "vwo", "label": "신흥국 주식 (VWO)", "symbol": "vwo.us", "weight": 5 },
-    { "id": "kospi", "label": "한국 주식 (KOSPI)", "symbol": "^kospi", "weight": 7 },
-    { "id": "agg", "label": "미국 종합 채권 (AGG)", "symbol": "agg.us", "weight": 20 },
-    { "id": "ief", "label": "미국 중기 채권 (IEF)", "symbol": "ief.us", "weight": 12 },
-    { "id": "gld", "label": "금 (GLD)", "symbol": "gld.us", "weight": 8 }
+    { "id": "spy", "label": "미국 주식 (SPY)", "yahoo": "SPY", "stooq": "spy.us", "weight": 25 },
+    { "id": "vea", "label": "선진국 주식 (VEA)", "yahoo": "VEA", "stooq": "vea.us", "weight": 13 },
+    { "id": "vwo", "label": "신흥국 주식 (VWO)", "yahoo": "VWO", "stooq": "vwo.us", "weight": 5 },
+    { "id": "kospi", "label": "한국 주식 (KOSPI)", "yahoo": "^KS11", "stooq": "^kospi", "weight": 7 },
+    { "id": "agg", "label": "미국 종합 채권 (AGG)", "yahoo": "AGG", "stooq": "agg.us", "weight": 20 },
+    { "id": "ief", "label": "미국 중기 채권 (IEF)", "yahoo": "IEF", "stooq": "ief.us", "weight": 12 },
+    { "id": "gld", "label": "금 (GLD)", "yahoo": "GLD", "stooq": "gld.us", "weight": 8 }
   ],
   "cashWeight": 10
 }

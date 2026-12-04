@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연금 포트폴리오 트래커</title>
+  <title>내 포트폴리오 트래커</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <header>
-    <h1>연금 포트폴리오 트래커</h1>
+    <h1>내 포트폴리오 트래커</h1>
     <p id="updated-at">데이터 로딩 중…</p>
   </header>
 
   <main>
-    <section id="this-week" class="card">
-      <h2>이번 주 우리 포트폴리오</h2>
-      <div id="summary" class="summary">
+    <section id="summary" class="card">
+      <div class="current-asset">
+        <span class="label">현재 자산</span>
+        <span class="big" id="current-value">–</span>
+        <span class="sub" id="profit-line"></span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="label">시드머니</span>
+          <span class="value" id="seed-money">–</span>
+        </div>
         <div class="stat">
           <span class="label">주간 수익률</span>
           <span class="value" id="weekly-return">–</span>
@@ -26,27 +34,41 @@
           <span class="value" id="cumulative-return">–</span>
         </div>
         <div class="stat">
-          <span class="label">vs S&P 500 (2년)</span>
+          <span class="label">vs S&P 500</span>
           <span class="value" id="vs-benchmark">–</span>
         </div>
       </div>
-      <div id="asset-movers"></div>
     </section>
 
     <section class="card">
-      <h2>누적 수익률 추이</h2>
-      <canvas id="performance-chart" height="220"></canvas>
+      <h2>종목별 상세</h2>
+      <div class="table-wrap">
+        <table id="assets-table">
+          <thead>
+            <tr>
+              <th>종목</th>
+              <th class="num">비중</th>
+              <th class="num">현재가</th>
+              <th class="num">주간 수익률</th>
+              <th class="num">투자금액</th>
+              <th class="num">평가금액</th>
+              <th class="num">손익</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>각국 연금 자산배분 vs 우리 포트폴리오</h2>
-      <canvas id="allocation-chart" height="260"></canvas>
-      <p class="footnote" id="fund-sources"></p>
+      <h2>자산 가치 추이</h2>
+      <canvas id="value-chart" height="220"></canvas>
     </section>
   </main>
 
   <footer>
-    <p>시세 출처: Stooq · 매주 월요일 자동 갱신 (GitHub Actions) · 연금 배분은 각 기관 공시 기반 근사치</p>
+    <p>시세 출처: Yahoo Finance / Stooq · 매주 월요일 자동 갱신 (GitHub Actions)</p>
   </footer>
 
   <script type="module" src="js/app.js"></script>

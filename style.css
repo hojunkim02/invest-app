@@ -1,11 +1,12 @@
 :root {
-  --bg: #0f1115;
-  --card: #171a21;
-  --text: #e6e8ec;
-  --muted: #8b929e;
-  --up: #e05252;
-  --down: #3fb27f;
-  --accent: #5b8def;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --up: #d64545;
+  --down: #1e9e63;
+  --accent: #2563eb;
 }
 
 * {
@@ -40,6 +41,7 @@ header p {
 
 .card {
   background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 16px;
@@ -51,17 +53,46 @@ header p {
   margin-bottom: 14px;
 }
 
-.summary {
+#summary {
   display: flex;
-  gap: 12px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.current-asset {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.current-asset .label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.current-asset .big {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.current-asset .sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .stat {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .stat .label {
@@ -70,37 +101,54 @@ header p {
 }
 
 .stat .value {
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
 .up { color: var(--up); }
 .down { color: var(--down); }
 
-#asset-movers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
+.table-wrap {
+  overflow-x: auto;
 }
 
-.mover {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
-  padding: 8px 10px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
 }
 
-.mover .name {
+th, td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
-.footnote {
-  margin-top: 12px;
+th.num, td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tfoot td {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.asset-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-name .sym {
   font-size: 0.68rem;
   color: var(--muted);
-  line-height: 1.5;
 }
 
 footer {

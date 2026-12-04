@@ -1,6 +1,8 @@
 {
   "updatedAt": null,
   "asOf": null,
+  "seedMoney": 10000000,
+  "cashWeight": 10,
   "history": [],
   "latest": null,
   "assets": []

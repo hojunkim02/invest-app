@@ -85,6 +85,27 @@ def fetch_nasdaq(symbol):
     return rows
 
 
+def fetch_naver(symbol):
+    """네이버 금융 차트 API (키 불필요, 한국 지수/종목용). 최근 ~2년 일별 종가."""
+    url = f"https://fchart.stock.naver.com/sise.nhn?symbol={urllib.parse.quote(symbol)}&timeframe=day&count=520&requestType=chart"
+    payload = json.loads(http_get(url))
+    items = ((payload.get("chart") or [{}])[0].get("item")) or []
+    rows = []
+    for item in items:
+        day_raw = str(item.get("date") or item.get("Date") or "")
+        close_raw = str(item.get("close") or item.get("Close") or "")
+        try:
+            day = f"{day_raw[:4]}-{day_raw[4:6]}-{day_raw[6:8]}"
+            datetime.strptime(day, "%Y-%m-%d")
+            rows.append((day, float(close_raw.replace(",", ""))))
+        except ValueError:
+            continue
+    if len(rows) < 10:
+        raise RuntimeError(f"Naver {len(rows)}행")
+    print(f"OK {symbol} (Naver): {len(rows)}행")
+    return rows
+
+
 def fetch_stooq(symbol):
     """Stooq CSV (최후 예비): 최근 2년 일별 종가."""
     d2 = date.today()
@@ -115,7 +136,7 @@ def fetch_daily_closes(symbols_by_source):
     for source, symbol in symbols_by_source.items():
         if not symbol:
             continue
-        fetcher = {"yahoo": fetch_yahoo, "nasdaq": fetch_nasdaq, "stooq": fetch_stooq}[source]
+        fetcher = {"yahoo": fetch_yahoo, "nasdaq": fetch_nasdaq, "naver": fetch_naver, "stooq": fetch_stooq}[source]
         try:
             return fetcher(symbol)
         except Exception as exc:  # noqa: BLE001

@@ -12,7 +12,7 @@
     { "id": "spy", "label": "미국 주식 (SPY)", "yahoo": "SPY", "stooq": "spy.us", "nasdaq": "SPY", "weight": 25 },
     { "id": "vea", "label": "선진국 주식 (VEA)", "yahoo": "VEA", "stooq": "vea.us", "nasdaq": "VEA", "weight": 13 },
     { "id": "vwo", "label": "신흥국 주식 (VWO)", "yahoo": "VWO", "stooq": "vwo.us", "nasdaq": "VWO", "weight": 5 },
-    { "id": "kospi", "label": "한국 주식 (KOSPI)", "yahoo": "^KS11", "stooq": "^kospi", "weight": 7 },
+    { "id": "kospi", "label": "한국 주식 (KOSPI)", "yahoo": "^KS11", "stooq": "^kospi", "naver": "KOSPI", "weight": 7 },
     { "id": "agg", "label": "미국 종합 채권 (AGG)", "yahoo": "AGG", "stooq": "agg.us", "nasdaq": "AGG", "weight": 20 },
     { "id": "ief", "label": "미국 중기 채권 (IEF)", "yahoo": "IEF", "stooq": "ief.us", "nasdaq": "IEF", "weight": 12 },
     { "id": "gld", "label": "금 (GLD)", "yahoo": "GLD", "stooq": "gld.us", "nasdaq": "GLD", "weight": 8 }

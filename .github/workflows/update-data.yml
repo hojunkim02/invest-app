@@ -18,8 +18,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch prices and compute weekly performance
+      - name: Fetch prices and compute weekly performance (attempt 1)
+        id: attempt1
+        continue-on-error: true
         run: python scripts/update_data.py
+
+      - name: Wait 10 minutes and retry once
+        if: steps.attempt1.outcome == 'failure'
+        run: |
+          echo "1차 시도 실패. 10분 후 재시도합니다."
+          sleep 600
+          python scripts/update_data.py
 
       - name: Commit and push
         run: |

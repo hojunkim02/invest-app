@@ -17,8 +17,10 @@ const fetchJson = async (path) => {
 
 const renderSummary = (perf) => {
   const latest = perf.latest;
+  const stale = perf.staleSymbols ?? [];
+  const staleNote = stale.length > 0 ? ` · 일부 종목(${stale.join(", ")}) 시세 지연` : "";
   document.querySelector("#updated-at").textContent = latest
-    ? `기준일 ${perf.asOf} · 갱신 ${perf.updatedAt} · 매주 월요일 자동 업데이트`
+    ? `기준일 ${perf.asOf} · 갱신 ${perf.updatedAt} · 매주 월요일 자동 업데이트${staleNote}`
     : "아직 시세 데이터가 없습니다. 첫 GitHub Actions 실행을 기다리는 중…";
 
   const current = document.querySelector("#current-value");

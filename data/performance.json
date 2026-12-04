@@ -3,7 +3,9 @@
   "asOf": null,
   "seedMoney": 10000000,
   "cashWeight": 10,
+  "staleSymbols": [],
   "history": [],
   "latest": null,
-  "assets": []
+  "assets": [],
+  "series": {}
 }
